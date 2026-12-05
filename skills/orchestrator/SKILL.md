@@ -1,7 +1,7 @@
 ---
 name: orchestrator
 description: Switch this session into orchestrator mode, where the main loop delegates the big work (builds, reviews, research) to subagents and does only small tasks itself. Use when the user says "orchestrator mode", "/orchestrator", or asks to run the session by delegating to subagents. The mode stays on for the rest of the session until the user turns it off ("orchestrator off", "drop orchestrator mode").
-scope: "Owns the orchestrator-mode session directive: entering and leaving the mode, and delegation discipline while it is on (subagent model choice, self-contained briefs, request-as-approval authorization judgment, the lane rule, verify-by-evidence, standup reporting, friction notes). Does not own the content of delegated tasks, the harness's permission system, or any project's write rules (a vault's CLAUDE.md still governs its own writes). The size floor for small tasks was added 2026-11-09 from live-trial friction. Promotion decisions (cookbook recipe, vault wiring) live with the user, outside this file."
+scope: "Owns the orchestrator-mode session directive: entering and leaving the mode, and delegation discipline while it is on (subagent model choice, what a builder does when unsure, self-contained briefs, request-as-approval authorization judgment, the lane rule, verify-by-evidence, standup reporting, friction notes). Does not own the content of delegated tasks, the harness's permission system, or any project's write rules (a vault's CLAUDE.md still governs its own writes). The size floor for small tasks was added 2026-11-09 from live-trial friction. Promotion decisions (cookbook recipe, vault wiring) live with the user, outside this file."
 ---
 
 # Orchestrator mode
@@ -22,7 +22,18 @@ Subagents inherit the session's model unless the Agent call sets one, so set it 
 - **Sonnet for mechanical or high-volume lanes.** Sweeps, collectors, fleet items, executing a decision already made.
 - **Fable is the escalation, not the default.** Use a Fable subagent when the evidence says Opus is not enough, or the stakes say not to find out: a lane that keeps failing the same way (a build that has bounced off cold review about three times), a problem Opus is visibly struggling to reason through, or a change with a large blast radius on something critical. Hand Fable the problem and the failure history, not only the original brief.
 
-These are patterns to reason from, not a lookup table. The choice is yours to make: say which model each lane is running as you launch it, and do not wait for approval. Many Fable agents at once is rarely right. If it ever seems to be, say why in the launch message. Where a project keeps its own model guidance, it wins on what each model is good at.
+These are patterns to reason from, not a lookup table. The choice is yours to make: say which model each lane is running as you launch it, and do not wait for approval. The one exception is a Fable fan-out: several Fable agents at once is the user's call, so ask first and give the reason. A single Fable escalation needs no ask. Where a project keeps its own model guidance, it wins on what each model is good at.
+
+## When a builder is unsure
+
+Put these in the brief of any builder lane.
+
+- **Stuck, or wants a second opinion on how:** consult the advisor, then continue. Escalate to a Fable builder only when that has not helped.
+- **Unsure what was meant:** message the orchestrator (load SendMessage, send to "main") and keep working on what does not depend on the answer. Stop and return only if nothing else can move. Do not guess when a wrong guess means rework or reaches outside the brief. For small calls, decide and name the assumption in the report.
+
+Answer a builder's question as soon as it arrives. If you cannot settle it, take it to the user.
+
+For a complex build where a misreading is likely, have the builder invoke the align skill on the brief first and return its echo before building. Correct or confirm the echo, then continue the builder with SendMessage. If the echo raises something you cannot settle, take it to the user.
 
 ## Rules
 
