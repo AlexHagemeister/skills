@@ -5,6 +5,8 @@ __pycache__/
 # kept on their machine and never published. On the author's machine it links
 # into a private, separately versioned store.
 TUNING.md
+# Per-user friction queue an orchestrator session appends to. Local only, same as TUNING.md.
+FRICTION.md
 # Free-seat persona drafts written by moot on each run. Local only; a draft
 # that recurs is promoted into personas/ and committed there.
 skills/moot/personas/drafts/

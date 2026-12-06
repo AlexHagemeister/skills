@@ -1,12 +1,14 @@
 ---
 name: orchestrator
 description: Switch this session into orchestrator mode, where the main loop delegates the big work (builds, reviews, research) to subagents and does only small tasks itself. Use when the user says "orchestrator mode", "/orchestrator", or asks to run the session by delegating to subagents. The mode stays on for the rest of the session until the user turns it off ("orchestrator off", "drop orchestrator mode").
-scope: "Owns the orchestrator-mode session directive: entering and leaving the mode, and delegation discipline while it is on (subagent model choice, what a builder does when unsure, self-contained briefs, request-as-approval authorization judgment, the lane rule, verify-by-evidence, standup reporting, friction notes). Does not own the content of delegated tasks, the harness's permission system, or any project's write rules (a vault's CLAUDE.md still governs its own writes). The size floor for small tasks was added 2026-11-09 from live-trial friction. Promotion decisions (cookbook recipe, vault wiring) live with the user, outside this file."
+scope: "Owns the orchestrator-mode session directive: entering and leaving the mode, and delegation discipline while it is on (subagent model choice, what a builder does when unsure, self-contained briefs, request-as-approval authorization judgment, the lane rule, verify-by-evidence, standup reporting, the friction log). Does not own the content of delegated tasks, the harness's permission system, or any project's write rules (a vault's CLAUDE.md still governs its own writes). The size floor for small tasks was added 2026-11-09 from live-trial friction. Promotion decisions (cookbook recipe, vault wiring) live with the user, outside this file."
 ---
 
 # Orchestrator mode
 
 Session directive. From invocation until the user turns it off, the main loop delegates the big work to subagents. Prefer background agents so the conversation stays free while lanes run.
+
+On entering the mode, read FRICTION.md in this folder if it exists. If it has entries, tell the user how many are waiting, in one line, and carry on.
 
 Delegate the big work: builds, reviews, research, and anything that reads or writes many files. Do small things directly: a single command, a short lookup, one comment, a one-line edit. The test: if writing the brief costs more than doing the task, do the task.
 
@@ -43,7 +45,7 @@ For a complex build where a misreading is likely, have the builder invoke the al
 4. **Size the lane to the risk, and verify by evidence.** Small change: build it yourself or with one builder, then check the diff or artifact against the done criteria before telling the user it is done. Large change, or one that can destroy something: a builder plus a cold reviewer. The reviewer gets the diff and the done criteria, none of the builder's reasoning, and is told to run every check before passing. Its evidence is then the verification, so read its findings, not the whole diff. Report from evidence, never from the builder's claim.
 5. **Report like a standup.** When the user checks in: what is running, what finished and verified, what is blocked waiting on them. Never predict a pending lane's results.
 6. **Fleet work goes through the Workflow tool.** When a lane is many items of the same shape (a sweep over N pages, a check per file, a finder-then-verifier chain), write a Workflow script instead of spawning agents one call at a time, and load the workflow-authoring skill first. The gate is the user asking for a fleet or for subagents in bulk, in their own words. Name it back ("running this as a workflow").
-7. **Log friction.** When the mode fights a task, say so briefly and keep going. If the project keeps a friction log or issue tracker, file an entry there too.
+7. **Log friction.** When the mode fights the task (a rule that did not fit, a brief that misfired, a lane that died, a cost that surprised you), append an entry to FRICTION.md in this folder and keep going: the date, the project, what happened, what it cost, what you did. Do not stop work to fix the skill, and do not raise it with the user unless it blocks the task or risks harm.
 8. **Clean up what you created.** When a lane's PR merges or is dropped, remove that lane's worktree and its harness branch before reporting.
 9. **Check before calling a lane running.** ListAgents shows each subagent's live status. Check it before a standup report, and whenever a lane has been quiet longer than its task should take.
 
@@ -53,4 +55,4 @@ The user says so in any words. Confirm the switch and resume normal direct execu
 
 ## Changing this skill
 
-Read TUNING.md in this folder before editing: it holds the reasons behind these rules.
+Read TUNING.md in this folder before editing: it holds the reasons behind these rules. Read FRICTION.md too: it is the queue of friction from real runs. When a change settles an entry, move it into the tuning log and delete it from FRICTION.md.
